@@ -117,6 +117,10 @@ https://sso.account.guziohub.ovh:443 {
     reverse_proxy authelia:9091
 }
 
+https://home.guziohub.ovh:443 {
+    reverse_proxy host.containers.internal:8123 # Cannot reverse_proxy ha-server:8123 because it runs on host directly, as far as the net is concerned.
+}
+
 https://mc.guziohub.ovh:443, http://mc.guziohub.ovh:80 {
     reverse_proxy xiolot:27233
 }

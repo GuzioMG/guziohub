@@ -312,6 +312,28 @@ services:
     cap_drop:
       - NET_RAW
 
+  ha-server:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    privileged: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    network_mode: host
+    environment:
+      TZ: Europe/Warsaw
+    expose:
+      - 8123 #Unused with network_mode: host - for documentation only
+    volumes:
+      - ./db/ha:/config
+      - /run/dbus:/run/dbus:ro
+
+  ha-matter:
+    image: ghcr.io/matter-js/python-matter-server:stable
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./db/ha/_MATTER:/data
+      - /run/dbus:/run/dbus:ro
+
   xiolot:
     image: codeberg.org/fmctf/xiolot:nightly
     restart: unless-stopped
