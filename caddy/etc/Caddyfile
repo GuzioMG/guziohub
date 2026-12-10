@@ -109,7 +109,7 @@ https://rtc.chat.guziohub.ovh:443, http://rtc.chat.guziohub.ovh:80 {
     }
 }
 
-https://account.guziohub.ovh:443, http://account.guziohub.ovh:80 {
+https://account.guziohub.ovh:443 {
     reverse_proxy ldap:17170
 }
 
