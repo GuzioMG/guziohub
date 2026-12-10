@@ -324,6 +324,7 @@ services:
       - 8123 #Unused with network_mode: host - for documentation only
     volumes:
       - ./db/ha:/config
+      - ./ha-scripts:/custom-login-scripts:ro
       - /run/dbus:/run/dbus:ro
 
   ha-matter:
